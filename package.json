@@ -16,7 +16,8 @@
     "@fontsource-variable/space-grotesk": "^6.0.2",
     "next": "^15.5.25",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "three": "^0.188.0"
   },
   "private": true
 }

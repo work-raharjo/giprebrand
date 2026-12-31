@@ -3,8 +3,10 @@
 import { useEffect, useRef } from "react";
 
 // Adegan pemasangan terminal di tiang kapal, digerakkan oleh posisi gulir.
-// Tanpa JavaScript, atau saat pengunjung memilih gerakan minimal, yang tampil
-// adalah gambar akhir yang diam beserta seluruh teksnya.
+// Versi utamanya 3D (mastScene3d.js) dan dimuat menyusul setelah halaman tampil.
+// Ilustrasi SVG di bawah menjadi cadangan: tampil sebelum 3D siap, saat WebGL
+// tidak tersedia, dan sebagai gambar diam untuk pengunjung yang memilih
+// gerakan minimal atau mematikan JavaScript.
 
 // Puncak tiang dalam koordinat gambar.
 const MAST = { x: 1200, y: 225 };
@@ -93,6 +95,7 @@ export default function MastScene({ title, steps, alt }) {
   const fleet = useRef(null);
   const lights = useRef(null);
   const items = useRef([]);
+  const canvas = useRef(null);
 
   useEffect(() => {
     const el = root.current;
@@ -100,6 +103,9 @@ export default function MastScene({ title, steps, alt }) {
     let request = 0;
     let last = 0;
     let current = null;
+    let scene = null;
+    let visible = false;
+    let gone = false;
 
     const target = () => {
       const stage = svg.current.parentElement;
@@ -108,7 +114,17 @@ export default function MastScene({ title, steps, alt }) {
       return clamp((top - box.top) / Math.max(1, box.height - stage.offsetHeight));
     };
 
+    const caption = (p) => {
+      const active = p < 0.36 ? 0 : p < 0.74 ? 1 : 2;
+      items.current.forEach((item, i) => item.classList.toggle("is-active", i === active));
+    };
+
     const draw = (p) => {
+      caption(p);
+      if (scene) {
+        scene.render(p, performance.now() / 1000);
+        return;
+      }
       const { clientWidth, clientHeight } = svg.current.parentElement;
       const f = frame(p, clientWidth, clientHeight);
       svg.current.setAttribute("viewBox", `${f.x} ${f.y} ${f.w} ${f.h}`);
@@ -125,12 +141,10 @@ export default function MastScene({ title, steps, alt }) {
       fleet.current.setAttribute("transform", `translate(${mix(-70, 0, ease(span(p, 0.4, 0.74)))} 0)`);
       beam.current.style.strokeDashoffset = 1 - ease(span(p, 0.66, 0.9));
       lights.current.style.opacity = ease(span(p, 0.74, 0.96));
-
-      const active = p < 0.36 ? 0 : p < 0.74 ? 1 : 2;
-      items.current.forEach((item, i) => item.classList.toggle("is-active", i === active));
     };
 
-    // Gambar mengejar posisi gulir secara bertahap, lalu berhenti setelah sampai.
+    // Gambar mengejar posisi gulir secara bertahap. Versi SVG berhenti setelah
+    // sampai. Versi 3D terus bergerak pelan selama terlihat di layar.
     const tick = (now) => {
       const goal = target();
       const elapsed = Math.min(64, now - last);
@@ -138,13 +152,21 @@ export default function MastScene({ title, steps, alt }) {
       current += (goal - current) * (1 - Math.exp(-elapsed / DAMPING));
       if (Math.abs(goal - current) < 0.0004) current = goal;
       draw(current);
-      request = current === goal ? 0 : requestAnimationFrame(tick);
+      const rest = scene ? !visible : current === goal;
+      request = rest ? 0 : requestAnimationFrame(tick);
     };
 
     const schedule = () => {
-      if (request) return;
+      if (request || (scene && !visible)) return;
       last = performance.now();
       request = requestAnimationFrame(tick);
+    };
+
+    const redraw = () => {
+      const stage = svg.current.parentElement;
+      scene?.resize(stage.clientWidth, stage.clientHeight);
+      current = target();
+      draw(current);
     };
 
     const stop = () => {
@@ -154,15 +176,42 @@ export default function MastScene({ title, steps, alt }) {
       request = 0;
     };
 
-    const redraw = () => {
-      current = target();
-      draw(current);
+    const dropScene = () => {
+      el.classList.remove("is-3d");
+      scene?.dispose();
+      scene = null;
+    };
+
+    const loadScene = async () => {
+      try {
+        const { createMastScene } = await import("./mastScene3d");
+        if (gone || reduce.matches || scene) return;
+        scene = createMastScene(canvas.current);
+        redraw();
+        el.classList.add("is-3d");
+        schedule();
+      } catch {
+        // WebGL tidak tersedia. Ilustrasi SVG tetap dipakai.
+        dropScene();
+      }
+    };
+
+    const watcher = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && el.classList.contains("is-live")) schedule();
+    });
+
+    const lost = (event) => {
+      event.preventDefault();
+      dropScene();
+      redraw();
     };
 
     const apply = () => {
       stop();
       el.classList.toggle("is-live", !reduce.matches);
       if (reduce.matches) {
+        dropScene();
         svg.current.setAttribute("viewBox", `${WIDE.x} ${WIDE.y} 1750 ${WIDE.height}`);
         terminal.current.removeAttribute("transform");
         glow.current.style.opacity = 0;
@@ -175,13 +224,21 @@ export default function MastScene({ title, steps, alt }) {
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", redraw);
       redraw();
+      loadScene();
     };
 
+    const node = canvas.current;
+    node.addEventListener("webglcontextlost", lost);
+    watcher.observe(el);
     apply();
     reduce.addEventListener("change", apply);
     return () => {
+      gone = true;
       reduce.removeEventListener("change", apply);
+      node.removeEventListener("webglcontextlost", lost);
+      watcher.disconnect();
       stop();
+      dropScene();
     };
   }, []);
 
@@ -360,6 +417,7 @@ export default function MastScene({ title, steps, alt }) {
             <path d="M260 748H520M700 764H1040M1330 750H1610M420 802H640M900 822H1180M-60 780H120M1420 806H1560" />
           </g>
         </svg>
+        <canvas ref={canvas} className="ms-canvas" aria-hidden="true" />
 
         <div className="ms-copy">
           <h2>{title}</h2>

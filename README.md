@@ -41,6 +41,7 @@ components/
   HtmlLang.js        Menyetel atribut lang pada <html> di sisi klien
   IndustryTabs.js    Tab industri di beranda
   MastScene.js       Animasi gulir pemasangan terminal di tiang kapal
+  mastScene3d.js      Versi 3D adegan tersebut (three.js), dimuat menyusul setelah halaman tampil
   pages/             Isi halaman bersama: Home, About, Legal, Contact
 lib/
   content.js         Data tanpa bahasa: gambar, perusahaan, kantor, partner, klien, warna aksen
