@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Header, Footer } from "../Chrome";
-import HtmlLang from "../HtmlLang";
 import StickyChat from "../StickyChat";
 import { href, img, t } from "../../lib/i18n";
 
@@ -10,7 +9,6 @@ export default function About({ lang = "id" }) {
 
   return (
     <>
-      <HtmlLang lang={lang} />
       <Header lang={lang} route="about" />
       <main id="konten">
         <section className="section">

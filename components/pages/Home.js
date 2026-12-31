@@ -1,54 +1,30 @@
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./home.css";
-import Link from "next/link";
-import { Footer, waLink } from "../Chrome";
+import BarHeader from "../BarHeader";
+import { Footer } from "../Chrome";
+import ContactSection from "../ContactSection";
 import GenScene from "../GenScene";
-import HtmlLang from "../HtmlLang";
 import IndustryTabs from "../IndustryTabs";
-import LeadForm from "../LeadForm";
 import MastScene from "../MastScene";
 import StickyChat from "../StickyChat";
-import { clients, company, images } from "../../lib/content";
-import { home } from "../../lib/home";
+import { clients, images } from "../../lib/content";
+import { homeFor } from "../../lib/home";
 import { href, t } from "../../lib/i18n";
 
-const LANG = "en";
-
-export default function Home() {
-  const s = t(LANG);
+export default function Home({ lang }) {
+  const s = t(lang);
+  const home = homeFor(lang);
   const { hero, kit, mast, industries, story, how, contact } = home;
-  const items = industries.items.map(({ image, src, ...rest }) => ({
+  const items = industries.items.map(({ image, src, route, ...rest }) => ({
     ...rest,
     src: src || images[image].src,
-    href: "#contact",
+    href: route ? href(lang, route) : "#contact",
   }));
 
   return (
     <div className="hm">
-      <HtmlLang lang={LANG} />
-
-      <header className="hm-header">
-        <div className="hm-wrap hm-header-inner">
-          <Link href={href(LANG, "home")} className="hm-logo">
-            <img src="/gip-mark-light.png" alt="" width={34} height={35} />
-            {company.domain}
-          </Link>
-          <nav className="hm-nav" aria-label={s.nav.mainLabel}>
-            {home.nav.map((n) => (
-              <a key={n.href} href={n.href} className="hm-nav-link">
-                {n.label}
-              </a>
-            ))}
-            <Link href={href(LANG, "about")} className="hm-nav-link">
-              {s.nav.about}
-            </Link>
-            <a href="#contact" className="hm-btn hm-btn-accent hm-btn-small">
-              {s.nav.contact}
-            </a>
-          </nav>
-        </div>
-      </header>
+      <BarHeader lang={lang} route="home" />
 
       <main id="konten">
         <section className="hm-hero">
@@ -136,42 +112,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="hm-section" id="contact">
-          <div className="hm-wrap hm-split">
-            <div>
-              <h2>{contact.title}</h2>
-              <p className="hm-sub">{contact.sub}</p>
-              <p className="hm-direct">
-                {contact.hurry}{" "}
-                <a className="hm-link" href={waLink(s.form.generalGreeting)} target="_blank" rel="noopener">
-                  {contact.chat}
-                </a>
-              </p>
-              <p>
-                <a className="hm-link" href={`mailto:${company.email}`}>
-                  {company.email}
-                </a>
-              </p>
-            </div>
-            <LeadForm
-              fields={contact.fields}
-              note={contact.note}
-              ctaLabel={contact.cta}
-              copy={{
-                required: s.form.required,
-                contactLabel: s.form.contactLabel,
-                contactPlaceholder: s.form.contactPlaceholder,
-                contactKey: s.form.contactKey,
-                sent: s.form.sent,
-                greetingLine: contact.greeting,
-              }}
-            />
-          </div>
-        </section>
+        <ContactSection lang={lang} content={contact} />
       </main>
 
-      <Footer lang={LANG} />
-      <StickyChat lang={LANG} />
+      <Footer lang={lang} />
+      <StickyChat lang={lang} />
     </div>
   );
 }

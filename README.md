@@ -1,6 +1,6 @@
 # giprebrand
 
-Situs rebrand `gip.co.id` untuk PT Galactic Indonesia Perkasa. Beranda memuat seluruh layanan. Halaman terpisah gip.event, gip.network, dan gip.marine sudah dihapus, dan alamat lamanya dialihkan ke bagian Industries di beranda.
+Situs rebrand `gip.co.id` untuk PT Galactic Indonesia Perkasa. Halaman lama gip.marine dialihkan ke halaman Starlink kapal, sedangkan gip.event dan gip.network dialihkan ke bagian layanan di beranda.
 
 Dibangun dengan Next.js 15 (App Router). Seluruh halaman ter-render statis, tanpa database dan tanpa variabel lingkungan.
 
@@ -21,53 +21,58 @@ Vercel mendeteksi Next.js secara otomatis. Impor repositori ini, biarkan seluruh
 
 ```
 app/
-  page.js            Beranda, hanya bahasa Inggris
-  tentang-kami/      Halaman perusahaan
-  legalitas/         Identitas badan hukum dan posisi kepatuhan
-  kontak/            Jalur kontak
-  en/                Seluruh halaman versi bahasa Inggris
-    about/, legal/, contact/
-  layout.js          Metadata global dan schema Organization
-  sitemap.js         Sitemap kedua bahasa, lengkap dengan anotasi alternates
+  (id)/              Halaman Indonesia: id/ (beranda), starlink-kapal/, tentang-kami/, legalitas/, kontak/
+  (en)/              Halaman Inggris: page.js (beranda), en/starlink-maritime/, en/about/, en/legal/, en/contact/
+  robots.js          Izin perayapan dan alamat sitemap
+  sitemap.js         Sitemap kedua bahasa, lengkap dengan pasangan hreflang
   globals.css        Seluruh styling dan design token
 components/
   Chrome.js          Header, footer, pengalih bahasa, helper WhatsApp
   LeadForm.js        Formulir dengan validasi, mengirim ke WhatsApp
   StickyChat.js      Tombol WhatsApp melayang
-  HtmlLang.js        Menyetel atribut lang pada <html> di sisi klien
+  RootShell.js       Kerangka <html> bersama, metadata global, dan data terstruktur
+  BarHeader.js       Header gelap untuk beranda dan halaman Starlink kapal
+  ContactSection.js  Blok kontak di beranda dan halaman Starlink kapal
   IndustryTabs.js    Tab industri di beranda
   MastScene.js       Animasi gulir pemasangan terminal di tiang kapal
   mastScene3d.js     Versi 3D adegan tersebut (three.js), dimuat menyusul setelah halaman tampil
   GenScene.js        Perbandingan dua generasi terminal, tabel dan pengatur gulir
   genScene3d.js      Adegan 3D untuk perbandingan tersebut
   terminals3d.js     Model 3D kedua terminal, dipakai bersama
-  pages/             Isi halaman bersama: Home, About, Legal, Contact
+  pages/             Isi halaman bersama: Home, Maritime, About, Legal, Contact
 lib/
   content.js         Data tanpa bahasa: gambar, perusahaan, kantor, partner, klien
-  home.js            Teks beranda (Inggris)
-  strings.js         Teks Indonesia dan Inggris untuk halaman lain
+  home.en.js         Teks beranda Inggris
+  home.id.js         Teks beranda Indonesia
+  maritime.js        Teks halaman Starlink kapal, kedua bahasa
+  strings.js         Teks Indonesia dan Inggris untuk halaman lain, serta judul dan deskripsi semua halaman
   i18n.js            Resolusi bahasa, pembentuk tautan, dan metadata per halaman
 public/
   gip-mark.jpg       Logo GIP
+  og/                Gambar pratinjau tautan, satu per bahasa
   partners/          Logo partner teknologi
   clients/           Logo klien
 ```
 
 ## Dua bahasa
 
-Beranda (`/`) hanya tersedia dalam bahasa Inggris, dan `/en` dialihkan ke sana. Untuk halaman lain, bahasa Indonesia berada di akar (`/tentang-kami`, `/kontak`) dan bahasa Inggris memakai awalan `/en` dengan slug yang disesuaikan (`/en/about`, `/en/contact`). Kedua versi dirender statis, bukan diterjemahkan di sisi klien, sehingga keduanya bisa diindeks mesin pencari.
+Beranda Inggris berada di `/` dan beranda Indonesia di `/id`. Untuk halaman lain, bahasa Indonesia berada di akar (`/starlink-kapal`, `/kontak`) dan bahasa Inggris memakai awalan `/en` (`/en/starlink-maritime`, `/en/contact`). `/en` dialihkan ke `/`. Kedua versi dirender statis, bukan diterjemahkan di sisi klien, sehingga keduanya bisa diindeks mesin pencari.
 
-Tombol pengalih berada di kanan header dalam bentuk pil dua segmen. Tombol itu menautkan ke halaman setara di bahasa lain, bukan ke beranda, jadi pembaca tidak kehilangan posisinya.
+Tombol pengalih berada di kanan header. Tombol itu menautkan ke halaman setara di bahasa lain, jadi pembaca tidak kehilangan posisinya.
 
-Menambah atau mengubah teks dilakukan di `lib/strings.js`. Berkas itu berisi dua objek dengan struktur identik, `id` dan `en`. Menambah kunci hanya di salah satu bahasa akan membuat teks hilang di bahasa yang lain, jadi selalu ubah keduanya.
+Teks setiap bahasa harus berstruktur identik: `home.en.js` dengan `home.id.js`, serta objek `id` dan `en` di `maritime.js` dan `strings.js`. Selalu ubah keduanya.
 
 Pemetaan rute berada di `strings.<bahasa>.routes`. Seluruh tautan internal memanggil `href(lang, key)` dari `lib/i18n.js`, bukan menulis path literal, supaya awalan dan slug tetap konsisten.
 
 Halaman legalitas disetel `noindex` di kedua bahasa dan tidak dimasukkan ke sitemap sampai ditinjau penasihat hukum.
 
+## SEO
+
+Alamat resmi situs adalah `https://www.gip.co.id` (`SITE` di `lib/i18n.js`), karena Vercel mengalihkan domain tanpa www ke sana. Judul dan deskripsi tiap halaman berada di `meta` pada `lib/strings.js`. Canonical, hreflang, dan gambar pratinjau dibentuk otomatis oleh `pageMetadata`.
+
 ## Mengubah isi
 
-Teks beranda berada di `lib/home.js`, teks halaman lain di `lib/strings.js`. Logo partner, logo klien, alamat kantor, dan data gambar berada di `lib/content.js`.
+Teks beranda berada di `lib/home.en.js` dan `lib/home.id.js`, teks Starlink kapal di `lib/maritime.js`, teks halaman lain di `lib/strings.js`. Logo partner, logo klien, alamat kantor, dan data gambar berada di `lib/content.js`.
 
 Warna aksen adalah navy `#1c3f94`. Warna cyan pada logo tidak dipakai sebagai warna aksen.
 

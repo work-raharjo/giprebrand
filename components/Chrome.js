@@ -73,8 +73,9 @@ export function Footer({ lang = "id" }) {
           <div>
             <h4>{s.footer.services}</h4>
             <ul>
-              {s.footer.serviceList.map((name) => (
-                <li key={name}>{name}</li>
+              {s.footer.serviceList.map((name, i) => (
+                // Butir pertama, kapal, punya halaman sendiri.
+                <li key={name}>{i === 0 ? <Link href={href(lang, "maritime")}>{name}</Link> : name}</li>
               ))}
             </ul>
           </div>
@@ -101,7 +102,7 @@ export function Footer({ lang = "id" }) {
                 <a href={`mailto:${company.email}`}>{company.email}</a>
               </li>
               <li>
-                <a href={`tel:${company.phone}`}>{company.phone}</a>
+                <a href={`tel:${company.phoneIntl}`}>{company.phone}</a>
               </li>
               <li>
                 <a href={waLink(s.form.generalGreeting)} target="_blank" rel="noopener">

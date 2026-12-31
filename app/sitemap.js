@@ -1,31 +1,17 @@
-import { SITE, href, locales, other, t } from "../lib/i18n";
+import { SITE, href, languagePaths, locales } from "../lib/i18n";
 
-const ROUTES = [
-  { key: "about", priority: 0.6 },
-  { key: "contact", priority: 0.6 },
-  // Legalitas tidak dimasukkan: halaman itu noindex sampai ditinjau penasihat hukum.
-];
+// Legalitas tidak dimasukkan: halaman itu noindex sampai ditinjau penasihat hukum.
+const ROUTES = ["home", "maritime", "about", "contact"];
+
+const full = (path) => new URL(path, SITE).href;
 
 export default function sitemap() {
-  const now = new Date();
-
-  // Beranda hanya satu, berbahasa Inggris, jadi tidak punya pasangan bahasa.
-  const homepage = { url: SITE, lastModified: now, changeFrequency: "monthly", priority: 1 };
-
-  const pages = locales.flatMap((lang) =>
-    ROUTES.map((r) => ({
-      url: `${SITE}${href(lang, r.key)}`,
-      lastModified: now,
-      changeFrequency: "yearly",
-      priority: r.priority,
-      alternates: {
-        languages: {
-          [t(lang).htmlLang]: `${SITE}${href(lang, r.key)}`,
-          [t(other(lang)).htmlLang]: `${SITE}${href(other(lang), r.key)}`,
-        },
-      },
-    }))
-  );
-
-  return [homepage, ...pages];
+  return ROUTES.flatMap((route) => {
+    const languages = Object.fromEntries(Object.entries(languagePaths(route)).map(([code, path]) => [code, full(path)]));
+    return locales.map((lang) => ({
+      url: full(href(lang, route)),
+      lastModified: new Date(),
+      alternates: { languages },
+    }));
+  });
 }

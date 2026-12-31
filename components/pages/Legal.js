@@ -1,5 +1,4 @@
 import { Header, Footer } from "../Chrome";
-import HtmlLang from "../HtmlLang";
 import StickyChat from "../StickyChat";
 import { company, offices } from "../../lib/content";
 import { t } from "../../lib/i18n";
@@ -13,7 +12,6 @@ export default function Legal({ lang = "id" }) {
 
   return (
     <>
-      <HtmlLang lang={lang} />
       <Header lang={lang} route="legal" />
       <main id="konten">
         <section className="section">

@@ -2,11 +2,12 @@
 const nextConfig = {
   async redirects() {
     return [
-      { source: "/en", destination: "/", permanent: false },
-      // Halaman terpisah gip.event, gip.network, dan gip.marine sudah dihapus.
-      // Isinya kini berada di bagian Industries pada beranda.
-      { source: "/:line(event|network|marine|connect)/:path*", destination: "/#industries", permanent: false },
-      { source: "/en/:line(event|network|marine)", destination: "/#industries", permanent: false },
+      { source: "/en", destination: "/", permanent: true },
+      // Halaman lama gip.marine, gip.event, dan gip.network.
+      { source: "/marine/:path*", destination: "/starlink-kapal", permanent: true },
+      { source: "/en/marine", destination: "/en/starlink-maritime", permanent: true },
+      { source: "/:line(event|network|connect)/:path*", destination: "/id#industries", permanent: true },
+      { source: "/en/:line(event|network)", destination: "/#industries", permanent: true },
     ];
   },
   async headers() {

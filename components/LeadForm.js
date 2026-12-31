@@ -47,9 +47,9 @@ export default function LeadForm({ fields, note, ctaLabel, copy }) {
           </div>
         ))}
         <div className="field">
-          <label htmlFor="contact">{copy.contactLabel}</label>
+          <label htmlFor="lead-contact">{copy.contactLabel}</label>
           <input
-            id="contact"
+            id="lead-contact"
             type="text"
             className={errors.contact ? "is-error" : ""}
             placeholder={copy.contactPlaceholder}

@@ -1,5 +1,4 @@
 import { Header, Footer, waLink } from "../Chrome";
-import HtmlLang from "../HtmlLang";
 import StickyChat from "../StickyChat";
 import { company, offices } from "../../lib/content";
 import { t } from "../../lib/i18n";
@@ -9,7 +8,6 @@ export default function Contact({ lang = "id" }) {
 
   return (
     <>
-      <HtmlLang lang={lang} />
       <Header lang={lang} route="contact" />
       <main id="konten">
         <section className="section">
@@ -33,7 +31,7 @@ export default function Contact({ lang = "id" }) {
                 <p>
                   <a href={`mailto:${company.email}`} style={{ textDecoration: "underline" }}>{company.email}</a>
                   <br />
-                  <a href={`tel:${company.phone}`} style={{ textDecoration: "underline" }}>{company.phone}</a>
+                  <a href={`tel:${company.phoneIntl}`} style={{ textDecoration: "underline" }}>{company.phone}</a>
                 </p>
                 <p style={{ marginTop: 10 }}>Jakarta &middot; Batam &middot; Bandung</p>
               </div>

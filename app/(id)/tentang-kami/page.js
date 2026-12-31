@@ -1,5 +1,5 @@
-import About from "../../components/pages/About";
-import { pageMetadata } from "../../lib/i18n";
+import About from "../../../components/pages/About";
+import { pageMetadata } from "../../../lib/i18n";
 
 export const metadata = pageMetadata("id", "about");
 
