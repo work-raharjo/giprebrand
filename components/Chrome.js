@@ -84,29 +84,22 @@ export function Header({ lang = "id", route = "home", vertical }) {
         </Link>
 
         <div className="header-right">
-          {vertical ? (
-            <nav className="vswitch" aria-label={s.nav.lineLabel}>
-              {lines.map((v) => (
-                <Link key={v.slug} href={href(lang, v.key)} className={v.slug === vertical.slug ? "on" : ""}>
-                  {v.name}
-                </Link>
-              ))}
-            </nav>
-          ) : (
-            <nav className="nav" aria-label={s.nav.mainLabel}>
-              {lines.map((v) => (
-                <Link key={v.slug} href={href(lang, v.key)} className="nav-hide">
-                  {v.name}
-                </Link>
-              ))}
-              <Link href={href(lang, "about")} className="nav-hide">
-                {s.nav.about}
-              </Link>
-              <Link href={href(lang, "contact")} className="nav-cta">
-                {s.nav.contact}
-              </Link>
-            </nav>
-          )}
+          <nav className="nav" aria-label={s.nav.mainLabel}>
+            {/* Halaman lini tidak menampilkan tautan ke lini lain di header. Tautannya ada di footer. */}
+            {vertical
+              ? null
+              : lines.map((v) => (
+                  <Link key={v.slug} href={href(lang, v.key)} className="nav-hide">
+                    {v.name}
+                  </Link>
+                ))}
+            <Link href={href(lang, "about")} className="nav-hide">
+              {s.nav.about}
+            </Link>
+            <Link href={href(lang, "contact")} className="nav-cta">
+              {s.nav.contact}
+            </Link>
+          </nav>
 
           <LangToggle lang={lang} route={route} />
         </div>

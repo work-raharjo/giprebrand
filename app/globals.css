@@ -799,28 +799,6 @@ p {
   }
 }
 
-/* Vertical switcher */
-.vswitch {
-  display: flex;
-  gap: 8px;
-  font-size: 0.83rem;
-  align-items: center;
-}
-
-.vswitch a {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  color: var(--ink-soft);
-  white-space: nowrap;
-}
-
-.vswitch a.on {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
 /* Pengalih bahasa.
    Dibuat sebagai pil dua segmen, bukan dropdown, supaya bahasa yang sedang
    aktif dan bahasa alternatif terbaca sekaligus tanpa klik. */
@@ -907,10 +885,6 @@ p {
   }
   .header-right {
     gap: 12px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .vswitch {
     flex-wrap: wrap;
     justify-content: flex-end;
   }

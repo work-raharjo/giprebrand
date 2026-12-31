@@ -66,7 +66,10 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <img className="hm-hero-img" src="/home/terminal.webp" alt={hero.imageAlt} width={960} height={188} fetchPriority="high" />
+          <figure className="hm-hero-kit">
+            <img src="/home/terminal.webp" alt={hero.imageAlt} width={960} height={188} fetchPriority="high" />
+            <figcaption>{hero.caption}</figcaption>
+          </figure>
         </section>
 
         <MastScene title={mast.title} steps={mast.steps} alt={mast.alt} />

@@ -182,9 +182,21 @@
   margin-top: 40px;
 }
 
-.hm-hero-img {
+.hm-hero-kit {
+  margin: 0;
+}
+
+.hm-hero-kit img {
   width: 100%;
   height: auto;
+}
+
+.hm-hero-kit figcaption {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #d5deea;
 }
 
 /* Klien */
