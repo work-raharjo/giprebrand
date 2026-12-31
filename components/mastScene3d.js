@@ -15,7 +15,6 @@ import {
   CylinderGeometry,
   DirectionalLight,
   DoubleSide,
-  ExtrudeGeometry,
   Group,
   HemisphereLight,
   InstancedMesh,
@@ -35,7 +34,6 @@ import {
   SRGBColorSpace,
   Scene,
   ShaderMaterial,
-  Shape,
   SphereGeometry,
   TorusGeometry,
   TubeGeometry,
@@ -44,6 +42,7 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { buildPerformance, mesh } from "./terminals3d";
 
 const { lerp, smoothstep, smootherstep, degToRad } = MathUtils;
 const UP = new Vector3(0, 1, 0);
@@ -52,14 +51,6 @@ const UP = new Vector3(0, 1, 0);
 const MOUNT = new Vector3(8, 19.6, 0);
 
 const FOV = 34;
-
-function mesh(geometry, material, x = 0, y = 0, z = 0) {
-  const m = new Mesh(geometry, material);
-  m.position.set(x, y, z);
-  m.castShadow = true;
-  m.receiveShadow = true;
-  return m;
-}
 
 // Silinder yang membentang di antara dua titik.
 function strut(from, to, radius, material) {
@@ -262,63 +253,6 @@ function buildShip() {
   for (const s of [1, -1]) ship.add(strut([8 + s * 0.8, top - 0.1, 0], [8, top - 0.95, 0], 0.05, steel));
 
   return { ship, glass };
-}
-
-/* ---------- Terminal ---------- */
-
-function roundedRect(w, h, r) {
-  const s = new Shape();
-  s.moveTo(-w / 2 + r, -h / 2);
-  s.lineTo(w / 2 - r, -h / 2);
-  s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
-  s.lineTo(w / 2, h / 2 - r);
-  s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
-  s.lineTo(-w / 2 + r, h / 2);
-  s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
-  s.lineTo(-w / 2, -h / 2 + r);
-  s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
-  return s;
-}
-
-function prism(points, depth, bevel) {
-  const s = new Shape();
-  points.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
-  const g = new ExtrudeGeometry(s, { depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2 });
-  g.translate(0, 0, -depth / 2);
-  return g;
-}
-
-// Panel datar di atas dudukan miring. Titik asal berada di alas dudukan.
-function buildTerminal() {
-  const terminal = new Group();
-  const face = new MeshStandardMaterial({ color: "#e9e9ee", roughness: 0.42, metalness: 0.05 });
-  const body = new MeshStandardMaterial({ color: "#8f9299", roughness: 0.4, metalness: 0.55 });
-  const wedge = new MeshStandardMaterial({ color: "#dfe2e7", roughness: 0.42, metalness: 0.35 });
-  const insert = new MeshStandardMaterial({ color: "#3b3f4a", roughness: 0.6, metalness: 0.2 });
-
-  // Alas miring: tinggi di belakang, rendah di depan.
-  const back = 0.52;
-  const front = 0.06;
-  const slope = (x) => lerp(back, front, (x + 1.25) / 2.5);
-  terminal.add(mesh(prism([[-1.42, 0], [1.25, 0], [1.25, front], [-1.2, back]], 1.62, 0.012), wedge));
-  terminal.add(mesh(prism([[-1.16, 0.03], [-0.28, 0.03], [-0.32, slope(-0.32) - 0.02], [-0.98, slope(-0.98) - 0.02]], 1.68, 0.008), insert));
-
-  const panel = new Group();
-  const plate = new ExtrudeGeometry(roundedRect(3.1, 1.95, 0.1), { depth: 0.05, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 3 });
-  plate.rotateX(-Math.PI / 2);
-  // Sisi bawah panel menyempit.
-  const under = new CylinderGeometry(Math.SQRT1_2, Math.SQRT1_2 * 0.86, 0.17, 4, 1);
-  under.rotateY(Math.PI / 4);
-  under.scale(3.1, 1, 1.95);
-  const underFlat = under.toNonIndexed();
-  underFlat.computeVertexNormals();
-  const surface = new PlaneGeometry(3.04, 1.89);
-  surface.rotateX(-Math.PI / 2);
-  panel.add(mesh(plate, body, 0, 0.17), mesh(underFlat, body, 0, 0.085), mesh(surface, face, 0, 0.2425));
-  panel.position.set(0, slope(0) + 0.01, 0);
-  panel.rotation.z = -Math.atan((back - front) / 2.5);
-  terminal.add(panel);
-  return terminal;
 }
 
 /* ---------- Satelit ---------- */
@@ -527,7 +461,7 @@ export function createMastScene(canvas) {
   scene.add(rim);
 
   const { ship, glass } = buildShip();
-  const terminal = buildTerminal();
+  const terminal = buildPerformance().model;
   const deckLight = new PointLight("#ffcf8a", 0, 26, 1.7);
   deckLight.position.set(1.2, 9.4, 6.4);
   ship.add(terminal, deckLight);

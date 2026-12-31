@@ -3,6 +3,7 @@ import "@fontsource-variable/space-grotesk";
 import "./home.css";
 import Link from "next/link";
 import { Footer, waLink } from "../Chrome";
+import GenScene from "../GenScene";
 import HtmlLang from "../HtmlLang";
 import IndustryTabs from "../IndustryTabs";
 import LeadForm from "../LeadForm";
@@ -16,11 +17,11 @@ const LANG = "en";
 
 export default function Home() {
   const s = t(LANG);
-  const { hero, mast, industries, story, how, contact } = home;
-  const items = industries.items.map(({ image, src, route, ...rest }) => ({
+  const { hero, kit, mast, industries, story, how, contact } = home;
+  const items = industries.items.map(({ image, src, ...rest }) => ({
     ...rest,
     src: src || images[image].src,
-    href: href(LANG, route),
+    href: "#contact",
   }));
 
   return (
@@ -71,6 +72,8 @@ export default function Home() {
             <figcaption>{hero.caption}</figcaption>
           </figure>
         </section>
+
+        <GenScene {...kit} />
 
         <MastScene title={mast.title} steps={mast.steps} alt={mast.alt} />
 

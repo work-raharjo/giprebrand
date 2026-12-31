@@ -348,6 +348,137 @@
   transition-delay: 0.3s;
 }
 
+/* Perbandingan dua generasi terminal. Lihat components/GenScene.js. */
+.gs {
+  position: relative;
+  background: linear-gradient(#e3e9f2, #f5f7fa);
+}
+
+.gs-stage {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 80px 32px;
+}
+
+.gs-copy {
+  max-width: 34rem;
+}
+
+.gs-still {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+}
+
+.gs-canvas {
+  display: none;
+}
+
+.gs-table {
+  width: 100%;
+  margin-top: 32px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gs-table th,
+.gs-table td {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid var(--hm-rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.gs-table tbody th {
+  font-weight: 400;
+  color: var(--hm-body);
+}
+
+.gs-table td,
+.gs-table thead th {
+  color: var(--hm-ink);
+  font-weight: 600;
+  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gs-table thead th {
+  line-height: 1.35;
+}
+
+.gs-table thead small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--hm-body);
+}
+
+.gs-note {
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.gs.is-live {
+  height: 340vh;
+}
+
+.gs.is-live .gs-stage {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  align-items: center;
+  max-width: none;
+  height: calc(100vh - 76px);
+  height: calc(100svh - 76px);
+  padding: 0 max(32px, calc((100% - 1280px) / 2 + 32px));
+  overflow: hidden;
+}
+
+.gs.is-live .gs-copy {
+  position: relative;
+  width: 44%;
+}
+
+.gs.is-live .gs-still {
+  position: absolute;
+  top: 50%;
+  right: 3%;
+  width: 46%;
+  transform: translateY(-50%);
+}
+
+.gs.is-3d .gs-still {
+  display: none;
+}
+
+.gs.is-3d .gs-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Kolom perangkat baru terisi baris demi baris saat garis pemindai lewat. */
+.gs.is-live .gs-after {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.gs.is-live .is-changed .gs-after {
+  opacity: 1;
+  transform: none;
+}
+
+.gs.is-live .is-changed .gs-before {
+  opacity: 0.7;
+}
+
 /* Tab industri */
 .hm-tabs {
   display: flex;
@@ -592,6 +723,45 @@
   }
   .ms.is-live .ms-copy p {
     max-width: calc(100% - 60px);
+  }
+}
+
+@media (max-aspect-ratio: 1 / 1), (max-width: 700px) {
+  .gs-stage {
+    padding: 56px 20px;
+  }
+  .gs.is-live .gs-stage {
+    align-items: flex-end;
+    padding: 0 20px 28px;
+  }
+  .gs.is-live .gs-copy {
+    width: 100%;
+    max-width: 40rem;
+  }
+  .gs.is-live .gs-still {
+    top: 5%;
+    right: 20px;
+    width: calc(100% - 40px);
+    transform: none;
+  }
+  .hm .gs h2 {
+    font-size: 1.4rem;
+  }
+  .gs-table {
+    margin-top: 14px;
+    font-size: 0.9375rem;
+  }
+  .gs-table th,
+  .gs-table td {
+    padding: 8px 10px 8px 0;
+  }
+  .gs-table thead small {
+    font-size: 0.8125rem;
+  }
+  .gs-note {
+    max-width: calc(100% - 60px);
+    margin-top: 10px;
+    font-size: 0.8125rem;
   }
 }
 

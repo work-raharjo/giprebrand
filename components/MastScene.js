@@ -105,6 +105,8 @@ export default function MastScene({ title, steps, alt }) {
     let current = null;
     let scene = null;
     let visible = false;
+    let near = false;
+    let loading = false;
     let gone = false;
 
     const target = () => {
@@ -177,12 +179,15 @@ export default function MastScene({ title, steps, alt }) {
     };
 
     const dropScene = () => {
+      loading = false;
       el.classList.remove("is-3d");
       scene?.dispose();
       scene = null;
     };
 
     const loadScene = async () => {
+      if (!near || loading || scene || reduce.matches) return;
+      loading = true;
       try {
         const { createMastScene } = await import("./mastScene3d");
         if (gone || reduce.matches || scene) return;
@@ -195,6 +200,17 @@ export default function MastScene({ title, steps, alt }) {
         dropScene();
       }
     };
+
+    // Modul 3D baru diunduh saat adegan ini tinggal beberapa layar lagi.
+    const approach = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near = true;
+        approach.disconnect();
+        loadScene();
+      },
+      { rootMargin: "200% 0px" }
+    );
 
     const watcher = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -230,6 +246,7 @@ export default function MastScene({ title, steps, alt }) {
     const node = canvas.current;
     node.addEventListener("webglcontextlost", lost);
     watcher.observe(el);
+    approach.observe(el);
     apply();
     reduce.addEventListener("change", apply);
     return () => {
@@ -237,6 +254,7 @@ export default function MastScene({ title, steps, alt }) {
       reduce.removeEventListener("change", apply);
       node.removeEventListener("webglcontextlost", lost);
       watcher.disconnect();
+      approach.disconnect();
       stop();
       dropScene();
     };

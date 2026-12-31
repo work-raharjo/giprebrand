@@ -3,8 +3,10 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/en", destination: "/", permanent: false },
-      { source: "/connect", destination: "/network", permanent: true },
-      { source: "/connect/:path*", destination: "/network/:path*", permanent: true },
+      // Halaman terpisah gip.event, gip.network, dan gip.marine sudah dihapus.
+      // Isinya kini berada di bagian Industries pada beranda.
+      { source: "/:line(event|network|marine|connect)/:path*", destination: "/#industries", permanent: false },
+      { source: "/en/:line(event|network|marine)", destination: "/#industries", permanent: false },
     ];
   },
   async headers() {

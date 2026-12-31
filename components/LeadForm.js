@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { waLink } from "./Chrome";
 
-export default function LeadForm({ fields, note, ctaLabel, verticalName, copy }) {
+export default function LeadForm({ fields, note, ctaLabel, copy }) {
   const [values, setValues] = useState({});
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);

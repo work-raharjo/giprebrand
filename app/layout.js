@@ -1,6 +1,7 @@
 import "./globals.css";
 import { company, offices } from "../lib/content";
-import { SITE, locales, t, verticalsFor } from "../lib/i18n";
+import { home } from "../lib/home";
+import { SITE, locales, t } from "../lib/i18n";
 
 // Metadata di sini hanya yang berlaku untuk seluruh halaman. Judul, deskripsi,
 // canonical, dan hreflang per halaman dibangun oleh pageMetadata di lib/i18n.js.
@@ -50,9 +51,9 @@ const orgSchema = {
     contactType: "sales",
     availableLanguage: locales,
   },
-  makesOffer: verticalsFor("id").map((v) => ({
+  makesOffer: home.industries.items.map((item) => ({
     "@type": "Offer",
-    itemOffered: { "@type": "Service", name: v.name, description: v.cardBlurb },
+    itemOffered: { "@type": "Service", name: item.name, description: item.body },
   })),
 };
 

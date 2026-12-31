@@ -1,13 +1,11 @@
-import Link from "next/link";
 import { Header, Footer, waLink } from "../Chrome";
 import HtmlLang from "../HtmlLang";
 import StickyChat from "../StickyChat";
 import { company, offices } from "../../lib/content";
-import { href, t, verticalsFor } from "../../lib/i18n";
+import { t } from "../../lib/i18n";
 
 export default function Contact({ lang = "id" }) {
   const s = t(lang);
-  const lines = verticalsFor(lang);
 
   return (
     <>
@@ -48,16 +46,6 @@ export default function Contact({ lang = "id" }) {
                   <h3>{o.city}</h3>
                   <p>{o.addr}</p>
                 </div>
-              ))}
-            </div>
-
-            <h2 style={{ marginTop: 52 }}>{s.contact.formsTitle}</h2>
-            <p className="lede" style={{ marginTop: 12 }}>{s.contact.formsBody}</p>
-            <div className="hero-actions">
-              {lines.map((v) => (
-                <Link className="btn btn-outline" href={`${href(lang, v.key)}#form`} key={v.slug}>
-                  {v.name}
-                </Link>
               ))}
             </div>
           </div>

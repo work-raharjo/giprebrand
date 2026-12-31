@@ -1,9 +1,6 @@
 import { SITE, href, locales, other, t } from "../lib/i18n";
 
 const ROUTES = [
-  { key: "event", priority: 0.9 },
-  { key: "network", priority: 0.9 },
-  { key: "marine", priority: 0.9 },
   { key: "about", priority: 0.6 },
   { key: "contact", priority: 0.6 },
   // Legalitas tidak dimasukkan: halaman itu noindex sampai ditinjau penasihat hukum.
@@ -19,7 +16,7 @@ export default function sitemap() {
     ROUTES.map((r) => ({
       url: `${SITE}${href(lang, r.key)}`,
       lastModified: now,
-      changeFrequency: r.priority >= 0.9 ? "monthly" : "yearly",
+      changeFrequency: "yearly",
       priority: r.priority,
       alternates: {
         languages: {

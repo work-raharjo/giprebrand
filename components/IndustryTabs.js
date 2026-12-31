@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
 
 // items sudah berisi src gambar dan href final, dibentuk di components/pages/Home.js.
@@ -64,9 +63,9 @@ export default function IndustryTabs({ items, label }) {
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <Link href={item.href} className="hm-link">
+            <a href={item.href} className="hm-link">
               {item.link}
-            </Link>
+            </a>
           </div>
         </div>
       ))}
