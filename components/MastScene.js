@@ -99,7 +99,8 @@ export default function MastScene({ title, steps, alt }) {
 
   useEffect(() => {
     const el = root.current;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Layar sangat pendek, misalnya ponsel mendatar, juga memakai tampilan diam.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 480px), (max-width: 700px) and (max-height: 580px)");
     let request = 0;
     let last = 0;
     let current = null;
@@ -166,7 +167,10 @@ export default function MastScene({ title, steps, alt }) {
 
     const redraw = () => {
       const stage = svg.current.parentElement;
-      scene?.resize(stage.clientWidth, stage.clientHeight);
+      // Di ponsel teks berada di bawah, jadi adegan dibingkai di ruang di atasnya.
+      const free = stage.querySelector(".ms-copy").offsetTop;
+      stage.style.setProperty("--ms-free", `${free}px`);
+      scene?.resize(stage.clientWidth, stage.clientHeight, free);
       current = target();
       draw(current);
     };
@@ -241,6 +245,10 @@ export default function MastScene({ title, steps, alt }) {
       window.addEventListener("resize", redraw);
       redraw();
       loadScene();
+      // Tinggi teks bisa berubah setelah font selesai dimuat.
+      document.fonts?.ready.then(() => {
+        if (!gone && !reduce.matches) redraw();
+      });
     };
 
     const node = canvas.current;

@@ -510,19 +510,22 @@ export function createMastScene(canvas) {
 
   let width = 1;
   let height = 1;
+  // Perbandingan tinggi layar terhadap ruang di atas teks, hanya dipakai di ponsel.
+  let squeeze = 1;
   const target = new Vector3();
   const from = new Vector3();
   const to = new Vector3();
   const direction = new Vector3();
 
-  function resize(w, h) {
+  function resize(w, h, free) {
     width = w;
     height = h;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 800 ? 1.75 : 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // Kapal digeser ke kanan di layar lebar dan ke atas di ponsel, memberi ruang untuk teks.
-    if (camera.aspect < 1) camera.setViewOffset(w, h, 0, h * 0.16, w, h);
+    squeeze = camera.aspect < 1 && free > 0 ? h / free : 1;
+    if (camera.aspect < 1) camera.setViewOffset(w, h, 0, (h - h / squeeze) / 2, w, h);
     else camera.setViewOffset(w, h, -w * 0.16, 0, w, h);
     camera.updateProjectionMatrix();
   }
@@ -540,7 +543,7 @@ export function createMastScene(canvas) {
 
     const drop = phase(0, 0.34);
     terminal.position.copy(MOUNT);
-    terminal.position.y += lerp(portrait ? 3 : 2.5, 0, drop);
+    terminal.position.y += lerp(portrait ? 2.2 : 2.5, 0, drop);
     terminal.rotation.set(lerp(0.12, 0, drop), lerp(-0.75, 0, drop), lerp(0.05, 0, drop));
 
     const touch = MathUtils.clamp((p - 0.3) / 0.16, 0, 1);
@@ -548,8 +551,8 @@ export function createMastScene(canvas) {
     halo.material.opacity = Math.sin(touch * Math.PI) * 0.55;
 
     // Lintasan kamera: dekat dengan tiang, lalu mundur sambil berputar ke arah haluan.
-    const near = portrait ? 8.6 / camera.aspect : Math.max(11.5, 20 / camera.aspect);
-    const far = portrait ? 94 / camera.aspect : Math.max(84, 148 / camera.aspect);
+    const near = portrait ? Math.max(8.6 / camera.aspect, 10.5 * squeeze) : Math.max(11.5, 20 / camera.aspect);
+    const far = portrait ? Math.max(94 / camera.aspect, 84 * squeeze) : Math.max(84, 148 / camera.aspect);
     const distance = near * Math.pow(far / near, zoom);
     const azimuth = lerp(-0.62, 0.42, phase(0, 0.95));
     const elevation = lerp(0.24, 0.035, zoom);

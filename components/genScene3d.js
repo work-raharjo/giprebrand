@@ -111,9 +111,6 @@ export function createGenScene(canvas) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    // Perangkat di kanan teks pada layar lebar, di atas teks pada ponsel.
-    if (camera.aspect < 1) camera.setViewOffset(width, height, 0, height * 0.25, width, height);
-    else camera.setViewOffset(width, height, -width * 0.23, 0, width, height);
     camera.updateProjectionMatrix();
   }
 
@@ -137,10 +134,10 @@ export function createGenScene(canvas) {
     sheet.material.uniforms.uOpacity.value = Math.min(1, Math.min(sweep, 1 - sweep) * 9);
     sheet.visible = sweep > 0 && sweep < 1;
 
-    const portrait = camera.aspect < 1;
-    const distance = portrait ? 9.4 / camera.aspect : Math.max(11.5, 19 / camera.aspect);
+    // Jarak dihitung dari lebar dan tinggi kanvas, jadi perangkat selalu tampil utuh.
+    const distance = Math.max(9.4 / camera.aspect, 6.4);
     const height = lerp(0.27, 0.22, p);
-    target.set(0, 0.42, 0);
+    target.set(0, 0.5, 0);
     camera.position.set(0, target.y + Math.sin(height) * distance, Math.cos(height) * distance);
     camera.lookAt(target);
     renderer.render(scene, camera);

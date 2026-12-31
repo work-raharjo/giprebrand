@@ -17,7 +17,8 @@ export default function GenScene({ title, before, beforeNote, after, afterNote, 
     const el = root.current;
     const node = canvas.current;
     const stage = node.parentElement;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Layar sangat pendek, misalnya ponsel mendatar, juga memakai tampilan diam.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 480px), (max-width: 700px) and (max-height: 580px)");
     let request = 0;
     let last = 0;
     let current = 0;
@@ -53,10 +54,13 @@ export default function GenScene({ title, before, beforeNote, after, afterNote, 
     };
 
     const redraw = () => {
-      scene?.resize(stage.clientWidth, stage.clientHeight);
+      if (scene && node.clientWidth && node.clientHeight) scene.resize(node.clientWidth, node.clientHeight);
       current = target();
       draw();
     };
+
+    // Tinggi tabel ikut menentukan ruang kanvas, misalnya setelah font selesai dimuat.
+    const sizes = new ResizeObserver(redraw);
 
     const dropScene = () => {
       el.classList.remove("is-3d");
@@ -80,6 +84,7 @@ export default function GenScene({ title, before, beforeNote, after, afterNote, 
     const stop = () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", redraw);
+      sizes.disconnect();
       if (request) cancelAnimationFrame(request);
       request = 0;
     };
@@ -93,6 +98,7 @@ export default function GenScene({ title, before, beforeNote, after, afterNote, 
       }
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", redraw);
+      sizes.observe(node);
       redraw();
       loadScene();
     };
