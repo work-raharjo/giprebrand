@@ -1,0 +1,610 @@
+/* Beranda. Seluruh kelas berawalan .hm supaya halaman lain tidak ikut berubah. */
+.hm {
+  --hm-navy: #0b1220;
+  --hm-ink: #111a2b;
+  --hm-body: #3d4657;
+  --hm-paper: #f5f7fa;
+  --hm-rule: #c5cedc;
+  --hm-sea: #5fc4a5;
+  --font: "Inter Variable", "Inter", Arial, sans-serif;
+  --hm-display: "Space Grotesk Variable", "Space Grotesk", Arial, sans-serif;
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--hm-body);
+  background: var(--hm-paper);
+}
+
+.hm section[id] {
+  scroll-margin-top: 76px;
+}
+
+.hm :focus-visible {
+  outline: 3px solid var(--hm-sea);
+  outline-offset: 3px;
+}
+
+.hm h1,
+.hm h2,
+.hm h3 {
+  font-family: var(--hm-display);
+  font-weight: 600;
+  color: var(--hm-ink);
+}
+
+.hm h2 {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hm-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.hm-section {
+  padding: 120px 0;
+}
+
+.hm-white {
+  background: #fff;
+}
+
+.hm-sub {
+  margin-top: 20px;
+  max-width: 38rem;
+}
+
+.hm-link {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.hm-link:hover {
+  color: var(--accent-dark);
+}
+
+.hm-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 56px 96px;
+}
+
+/* Tombol */
+.hm-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.hm-btn-small {
+  min-height: 44px;
+  padding: 0 20px;
+}
+
+.hm-btn-accent {
+  background: var(--hm-sea);
+  color: var(--hm-navy);
+}
+
+.hm-btn-accent:hover {
+  background: #7bd3b8;
+}
+
+.hm-btn-ghost {
+  border-color: #5b6b82;
+  color: var(--hm-paper);
+}
+
+.hm-btn-ghost:hover {
+  background: #1a2538;
+}
+
+/* Header */
+.hm-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--hm-navy);
+}
+
+.hm-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+
+.hm-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--hm-paper);
+}
+
+.hm-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 1rem;
+}
+
+.hm-nav-link {
+  padding: 10px 0;
+  color: #d5deea;
+}
+
+.hm-nav-link:hover {
+  color: #fff;
+}
+
+/* Hero */
+.hm-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  min-height: min(760px, calc(100vh - 76px));
+  padding: 72px max(32px, calc((100% - 1280px) / 2 + 32px));
+  background: radial-gradient(42% 48% at 76% 50%, #1c3a72, #0b1220 100%) #0b1220;
+  color: #b9c6d6;
+}
+
+.hm .hm-hero h1 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--hm-paper);
+}
+
+.hm-hero-text p {
+  margin-top: 32px;
+  max-width: 35rem;
+  font-size: 1.25rem;
+}
+
+.hm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.hm-hero-img {
+  width: 100%;
+  height: auto;
+}
+
+/* Klien */
+.hm-clients {
+  background: #fff;
+}
+
+.hm-clients-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 64px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.hm-clients-inner > p {
+  flex: 0 1 190px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.hm-logos {
+  flex: 1 1 520px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+
+.hm-logos img {
+  width: auto;
+  height: auto;
+  max-width: 130px;
+  max-height: 52px;
+}
+
+/* Adegan tiang kapal. Kelas is-live dipasang oleh MastScene.js. */
+.ms {
+  position: relative;
+  background: #122650;
+  color: #d5def5;
+}
+
+.ms-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7 / 4;
+  background: linear-gradient(#0b1220, #16305f 58%, #3d5f9f 84%);
+}
+
+.ms-copy {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 32px 80px;
+}
+
+.hm .ms h2,
+.hm .ms h3 {
+  color: var(--hm-paper);
+}
+
+.ms-copy ol {
+  display: grid;
+  gap: 32px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-copy h3 {
+  font-size: 1.75rem;
+}
+
+.ms-copy p {
+  margin-top: 12px;
+  max-width: 26rem;
+}
+
+.ms.is-live {
+  height: 420vh;
+}
+
+.ms.is-live .ms-stage {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 76px);
+  height: calc(100svh - 76px);
+  background: linear-gradient(#0b1220, #16305f 58%, #3d5f9f 84%);
+}
+
+.ms.is-live .ms-art {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.ms.is-live .ms-copy {
+  position: absolute;
+  top: 0;
+  left: max(32px, calc((100% - 1280px) / 2 + 32px));
+  width: min(27rem, 34%);
+  height: 100%;
+  margin: 0;
+  padding: 72px 0;
+}
+
+.ms.is-live .ms-copy ol {
+  margin-top: 48px;
+}
+
+.ms.is-live .ms-copy li {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ms.is-live .ms-copy li.is-active {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.3s;
+}
+
+/* Tab industri */
+.hm-tabs {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  border-bottom: 1px solid var(--hm-rule);
+  overflow-x: auto;
+}
+
+.hm-tab {
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  font-family: var(--hm-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #5b6576;
+  cursor: pointer;
+}
+
+.hm-tab:hover {
+  color: var(--hm-ink);
+}
+
+.hm-tab[aria-selected="true"] {
+  border-bottom-color: var(--brand);
+  color: var(--hm-ink);
+}
+
+.hm .hm-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.hm-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 64px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.hm-panel[hidden] {
+  display: none;
+}
+
+.hm-panel img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hm-panel h3 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.hm-panel p {
+  margin-top: 20px;
+}
+
+.hm-panel ul {
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hm-rule);
+}
+
+.hm-panel li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hm-rule);
+  font-weight: 500;
+  color: var(--hm-ink);
+}
+
+/* Cerita klien */
+.hm-story {
+  background: var(--brand);
+  color: #d5def5;
+}
+
+.hm .hm-story h2,
+.hm .hm-story h3 {
+  color: var(--hm-paper);
+}
+
+.hm-story-body {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  font-size: 1.25rem;
+}
+
+.hm-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 56px;
+  margin-top: 72px;
+}
+
+.hm-facts > div {
+  padding-top: 24px;
+  border-top: 2px solid var(--hm-sea);
+}
+
+.hm-facts h3 {
+  font-size: 1.75rem;
+}
+
+.hm-facts p {
+  margin-top: 12px;
+}
+
+/* Cara kerja */
+.hm-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--brand);
+}
+
+.hm-steps li {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--hm-rule);
+}
+
+.hm-steps h3 {
+  font-size: 1.5rem;
+}
+
+/* Kontak. Memakai LeadForm bersama, hanya ukurannya disesuaikan. */
+.hm-direct {
+  margin: 32px 0 8px;
+}
+
+.hm .form-card {
+  padding: 40px;
+  border-color: var(--hm-rule);
+  border-radius: 8px;
+}
+
+.hm .form-card .grid {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.hm .field label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hm-ink);
+}
+
+.hm .field input {
+  font-size: 1rem;
+  border-color: #8592a6;
+  border-radius: 6px;
+}
+
+.hm .field input::placeholder {
+  color: #5b6576;
+  opacity: 1;
+}
+
+.hm .form-card .btn {
+  font-family: inherit;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.hm .form-note {
+  color: #5b6576;
+}
+
+/* Footer dan tombol chat bersama, versi gelap */
+.hm .site-footer {
+  --ink-soft: #b9c6d6;
+  --ink-faint: #8fa0b5;
+  --ink: #f5f7fa;
+  --line: #2b384d;
+  background: var(--hm-navy);
+  color: #f5f7fa;
+  border-top: 0;
+  padding-top: 80px;
+}
+
+.hm .site-footer .wrap {
+  max-width: 1280px;
+  padding: 0 32px;
+}
+
+@media (max-width: 960px) {
+  .hm-section {
+    padding: 80px 0;
+  }
+  .hm-split,
+  .hm-panel,
+  .hm-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm-facts {
+    margin-top: 56px;
+  }
+  .hm-nav-link {
+    display: none;
+  }
+}
+
+@media (max-aspect-ratio: 1 / 1), (max-width: 700px) {
+  .ms.is-live .ms-copy {
+    top: auto;
+    right: 20px;
+    bottom: 0;
+    left: 20px;
+    width: auto;
+    max-width: 34rem;
+    height: auto;
+    padding: 0 0 40px;
+  }
+  .ms.is-live .ms-stage::after {
+    content: "";
+    position: absolute;
+    inset: 48% 0 0;
+    background: linear-gradient(transparent, #0b1a40 28%);
+  }
+  .ms.is-live .ms-copy {
+    z-index: 1;
+  }
+  .ms.is-live .ms-copy ol {
+    margin-top: 16px;
+  }
+  .hm .ms.is-live h2 {
+    font-size: 1.75rem;
+  }
+  .ms.is-live .ms-copy h3 {
+    font-size: 1.35rem;
+  }
+  .ms.is-live .ms-copy p {
+    max-width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 700px) {
+  .hm {
+    font-size: 1.0625rem;
+  }
+  .hm-wrap,
+  .hm .site-footer .wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .hm-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 72px;
+    min-height: 0;
+    padding: 64px 20px 88px;
+    background: radial-gradient(90% 40% at 50% 84%, #1c3a72, #0b1220 100%) #0b1220;
+  }
+  .hm-hero h1 br {
+    display: none;
+  }
+  .hm-hero-text p {
+    font-size: 1.125rem;
+  }
+  .hm-logos {
+    justify-content: flex-start;
+  }
+  .hm-logos img {
+    max-width: 104px;
+  }
+  .hm-tabs {
+    gap: 28px;
+  }
+  .hm-panel img {
+    height: 260px;
+  }
+  .hm-panel h3 {
+    font-size: 1.65rem;
+  }
+  .hm-steps li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm .form-card {
+    padding: 24px;
+  }
+}

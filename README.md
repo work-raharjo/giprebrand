@@ -21,7 +21,7 @@ Vercel mendeteksi Next.js secara otomatis. Impor repositori ini, biarkan seluruh
 
 ```
 app/
-  page.js            Beranda bahasa Indonesia
+  page.js            Beranda, hanya bahasa Inggris
   event/             Hub gip.event
   network/           Hub gip.network
   marine/            Hub gip.marine
@@ -29,7 +29,7 @@ app/
   legalitas/         Identitas badan hukum dan posisi kepatuhan
   kontak/            Jalur kontak dan pengarah formulir
   en/                Seluruh halaman versi bahasa Inggris
-    page.js, event/, network/, marine/, about/, legal/, contact/
+    event/, network/, marine/, about/, legal/, contact/
   layout.js          Metadata global dan schema Organization
   sitemap.js         Sitemap kedua bahasa, lengkap dengan anotasi alternates
   globals.css        Seluruh styling dan design token
@@ -39,10 +39,13 @@ components/
   LeadForm.js        Formulir dengan validasi, mengirim ke WhatsApp
   StickyChat.js      Tombol WhatsApp melayang
   HtmlLang.js        Menyetel atribut lang pada <html> di sisi klien
+  IndustryTabs.js    Tab industri di beranda
+  MastScene.js       Animasi gulir pemasangan terminal di tiang kapal
   pages/             Isi halaman bersama: Home, About, Legal, Contact
 lib/
   content.js         Data tanpa bahasa: gambar, perusahaan, kantor, partner, klien, warna aksen
-  strings.js         Seluruh teks Indonesia dan Inggris
+  home.js            Teks beranda (Inggris)
+  strings.js         Teks Indonesia dan Inggris untuk halaman lain
   i18n.js            Resolusi bahasa, pembentuk tautan, dan metadata per halaman
 public/
   gip-mark.jpg       Logo GIP
@@ -52,7 +55,7 @@ public/
 
 ## Dua bahasa
 
-Bahasa Indonesia berada di akar (`/`, `/event`, `/kontak`). Bahasa Inggris memakai awalan `/en` dengan slug yang disesuaikan (`/en`, `/en/event`, `/en/contact`). Kedua versi dirender statis, bukan diterjemahkan di sisi klien, sehingga keduanya bisa diindeks mesin pencari.
+Beranda (`/`) hanya tersedia dalam bahasa Inggris, dan `/en` dialihkan ke sana. Untuk halaman lain, bahasa Indonesia berada di akar (`/event`, `/kontak`) dan bahasa Inggris memakai awalan `/en` dengan slug yang disesuaikan (`/en/event`, `/en/contact`). Kedua versi dirender statis, bukan diterjemahkan di sisi klien, sehingga keduanya bisa diindeks mesin pencari.
 
 Tombol pengalih berada di kanan header dalam bentuk pil dua segmen. Tombol itu menautkan ke halaman setara di bahasa lain, bukan ke beranda, jadi pembaca tidak kehilangan posisinya.
 

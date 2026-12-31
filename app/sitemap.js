@@ -1,7 +1,6 @@
 import { SITE, href, locales, other, t } from "../lib/i18n";
 
 const ROUTES = [
-  { key: "home", priority: 1 },
   { key: "event", priority: 0.9 },
   { key: "network", priority: 0.9 },
   { key: "marine", priority: 0.9 },
@@ -13,7 +12,10 @@ const ROUTES = [
 export default function sitemap() {
   const now = new Date();
 
-  return locales.flatMap((lang) =>
+  // Beranda hanya satu, berbahasa Inggris, jadi tidak punya pasangan bahasa.
+  const homepage = { url: SITE, lastModified: now, changeFrequency: "monthly", priority: 1 };
+
+  const pages = locales.flatMap((lang) =>
     ROUTES.map((r) => ({
       url: `${SITE}${href(lang, r.key)}`,
       lastModified: now,
@@ -27,4 +29,6 @@ export default function sitemap() {
       },
     }))
   );
+
+  return [homepage, ...pages];
 }

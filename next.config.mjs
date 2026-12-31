@@ -2,6 +2,7 @@
 const nextConfig = {
   async redirects() {
     return [
+      { source: "/en", destination: "/", permanent: false },
       { source: "/connect", destination: "/network", permanent: true },
       { source: "/connect/:path*", destination: "/network/:path*", permanent: true },
     ];

@@ -1,160 +1,171 @@
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "./home.css";
 import Link from "next/link";
-import { Header, Footer, waLink } from "../Chrome";
+import { Footer, waLink } from "../Chrome";
 import HtmlLang from "../HtmlLang";
+import IndustryTabs from "../IndustryTabs";
+import LeadForm from "../LeadForm";
+import MastScene from "../MastScene";
 import StickyChat from "../StickyChat";
-import { clients, partners } from "../../lib/content";
-import { href, img, t, verticalsFor } from "../../lib/i18n";
+import { clients, company, images } from "../../lib/content";
+import { home } from "../../lib/home";
+import { href, t } from "../../lib/i18n";
 
-export default function Home({ lang = "id" }) {
-  const s = t(lang);
-  const lines = verticalsFor(lang);
-  const hero = img(lang, "hero");
-  const crowd = img(lang, "crowd");
+const LANG = "en";
+
+export default function Home() {
+  const s = t(LANG);
+  const { hero, mast, industries, story, how, contact } = home;
+  const items = industries.items.map(({ image, src, route, ...rest }) => ({
+    ...rest,
+    src: src || images[image].src,
+    href: href(LANG, route),
+  }));
 
   return (
-    <>
-      <HtmlLang lang={lang} />
-      <Header lang={lang} route="home" />
+    <div className="hm">
+      <HtmlLang lang={LANG} />
+
+      <header className="hm-header">
+        <div className="hm-wrap hm-header-inner">
+          <Link href={href(LANG, "home")} className="hm-logo">
+            <img src="/gip-mark-light.png" alt="" width={34} height={35} />
+            {company.domain}
+          </Link>
+          <nav className="hm-nav" aria-label={s.nav.mainLabel}>
+            {home.nav.map((n) => (
+              <a key={n.href} href={n.href} className="hm-nav-link">
+                {n.label}
+              </a>
+            ))}
+            <Link href={href(LANG, "about")} className="hm-nav-link">
+              {s.nav.about}
+            </Link>
+            <a href="#contact" className="hm-btn hm-btn-accent hm-btn-small">
+              {s.nav.contact}
+            </a>
+          </nav>
+        </div>
+      </header>
 
       <main id="konten">
-        <section className="hero">
-          <div className="hero-media">
-            <img src={hero.src} alt={hero.alt} />
-            <img src="/gip-mark.jpg" alt="" className="hero-motif" />
+        <section className="hm-hero">
+          <div className="hm-hero-text">
+            <h1>
+              {hero.title[0]} <br />
+              {hero.title[1]}
+            </h1>
+            <p>{hero.sub}</p>
+            <div className="hm-actions">
+              <a className="hm-btn hm-btn-accent" href="#contact">
+                {hero.ctaPrimary}
+              </a>
+              <a className="hm-btn hm-btn-ghost" href="#story">
+                {hero.ctaSecondary}
+              </a>
+            </div>
           </div>
-          <div className="wrap">
-            <div className="hero-content">
-              <p className="eyebrow hero-eyebrow">{s.home.eyebrow}</p>
-              <h1>{s.home.title}</h1>
-              <p>{s.home.sub}</p>
-              <div className="hero-actions">
-                <a className="btn btn-solid" href="#lini">
-                  {s.home.ctaLines}
-                </a>
-                <Link className="btn btn-ghost-light" href={href(lang, "about")}>
-                  {s.home.ctaAbout}
-                </Link>
-              </div>
+          <img className="hm-hero-img" src="/home/terminal.webp" alt={hero.imageAlt} width={960} height={188} fetchPriority="high" />
+        </section>
+
+        <MastScene title={mast.title} steps={mast.steps} alt={mast.alt} />
+
+        <section className="hm-clients" aria-label={s.home.clientsLabel}>
+          <div className="hm-wrap hm-clients-inner">
+            <p>{home.clientsLabel}</p>
+            <div className="hm-logos">
+              {clients.map((c) => (
+                <img key={c.name} src={c.src} alt={c.name} />
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="section" id="lini">
-          <div className="wrap">
-            <p className="eyebrow">{s.home.linesEyebrow}</p>
-            <h2>{s.home.linesTitle}</h2>
-            <div className="grid grid-3" style={{ marginTop: 34 }}>
-              {lines.map((v) => {
-                const card = img(lang, v.image);
-                return (
-                  <Link
-                    href={href(lang, v.key)}
-                    className="vcard"
-                    key={v.slug}
-                    style={{ "--accent": v.accent, "--accent-dark": v.accentDark }}
-                  >
-                    <div className="vcard-img">
-                      <img src={card.src} alt={card.alt} />
-                    </div>
-                    <div className="vcard-body">
-                      <span className="vcard-tag" style={{ color: v.accentDark }}>
-                        {v.tagline}
-                      </span>
-                      <h3>{v.name}</h3>
-                      <p>{v.cardBlurb}</p>
-                      <span className="vcard-link" style={{ color: v.accentDark }}>
-                        {s.nav.enter} &rarr;
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+        <section className="hm-section" id="industries">
+          <div className="hm-wrap">
+            <h2>{industries.title}</h2>
+            <p className="hm-sub">{industries.sub}</p>
+            <IndustryTabs items={items} label={industries.title} />
           </div>
         </section>
 
-        <section className="section-proof">
-          <div className="wrap">
-            <div className="proof-grid">
-              <div>
-                <p className="eyebrow">{s.home.partnersLabel}</p>
-                <div className="logo-row">
-                  {partners.map((p) => (
-                    <img className="logo-row-item" key={p.name} src={p.src} alt={p.name} style={{ maxWidth: p.maxWidth }} />
-                  ))}
-                </div>
-              </div>
-              <div>
-                <p className="eyebrow">{s.home.clientsLabel}</p>
-                <div className="logo-row">
-                  {clients.map((c) => (
-                    <img className="logo-row-item is-client" key={c.name} src={c.src} alt={c.name} />
-                  ))}
-                </div>
+        <section className="hm-section hm-story" id="story">
+          <div className="hm-wrap">
+            <div className="hm-split">
+              <h2>{story.title}</h2>
+              <div className="hm-story-body">
+                {story.body.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="section section-alt">
-          <div className="wrap story">
-            <div>
-              <p className="eyebrow">{s.home.storyEyebrow}</p>
-              <h2>{s.home.storyTitle}</h2>
-              <p className="lede" style={{ marginTop: 18 }}>
-                {s.home.storyP1}
-              </p>
-              <p className="lede">{s.home.storyP2}</p>
-              <div className="hero-actions">
-                <Link className="btn btn-outline" href={href(lang, "about")}>
-                  {s.home.storyCta}
-                </Link>
-              </div>
-            </div>
-            <div className="story-img">
-              <img src={crowd.src} alt={crowd.alt} />
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="wrap">
-            <p className="eyebrow" style={{ marginBottom: 20 }}>
-              {s.home.statsEyebrow}
-            </p>
-            <div className="grid grid-4">
-              {s.stats.map((stat) => (
-                <div className="stat" key={stat.label}>
-                  <div className="stat-label">{stat.label}</div>
-                  <div className="stat-value">{stat.value}</div>
+            <div className="hm-facts">
+              {story.facts.map((f) => (
+                <div key={f.title}>
+                  <h3>{f.title}</h3>
+                  <p>{f.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="cta-panel">
-              <div>
-                <h2>{s.home.ctaTitle}</h2>
-                <p>{s.home.ctaBody}</p>
-              </div>
-              <div className="hero-actions">
-                <a className="btn btn-solid" href={waLink(s.form.eventGreeting)} target="_blank" rel="noopener">
-                  {s.home.ctaWa}
-                </a>
-                <Link className="btn btn-outline" href={`${href(lang, "marine")}#form`}>
-                  {s.home.ctaProposal}
-                </Link>
-              </div>
+        <section className="hm-section hm-white" id="how">
+          <div className="hm-wrap hm-split">
+            <div>
+              <h2>{how.title}</h2>
+              <p className="hm-sub">{how.sub}</p>
             </div>
+            <ol className="hm-steps">
+              {how.steps.map((step, i) => (
+                <li key={step.title}>
+                  <h3>
+                    {i + 1}. {step.title}
+                  </h3>
+                  <p>{step.desc}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="hm-section" id="contact">
+          <div className="hm-wrap hm-split">
+            <div>
+              <h2>{contact.title}</h2>
+              <p className="hm-sub">{contact.sub}</p>
+              <p className="hm-direct">
+                {contact.hurry}{" "}
+                <a className="hm-link" href={waLink(s.form.generalGreeting)} target="_blank" rel="noopener">
+                  {contact.chat}
+                </a>
+              </p>
+              <p>
+                <a className="hm-link" href={`mailto:${company.email}`}>
+                  {company.email}
+                </a>
+              </p>
+            </div>
+            <LeadForm
+              fields={contact.fields}
+              note={contact.note}
+              ctaLabel={contact.cta}
+              copy={{
+                required: s.form.required,
+                contactLabel: s.form.contactLabel,
+                contactPlaceholder: s.form.contactPlaceholder,
+                contactKey: s.form.contactKey,
+                sent: s.form.sent,
+                greetingLine: contact.greeting,
+              }}
+            />
           </div>
         </section>
       </main>
 
-      <Footer lang={lang} />
-      <StickyChat lang={lang} />
-    </>
+      <Footer lang={LANG} />
+      <StickyChat lang={LANG} />
+    </div>
   );
 }
